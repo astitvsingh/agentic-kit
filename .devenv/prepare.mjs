@@ -34,10 +34,11 @@
  * process.exit(runPrepare());
  */
 
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { applyTypedocMinimatch11Patch } from "./deps/typedoc/apply-minimatch11-patch.mjs";
-import { boxBanner, boxDone, logError, logGo, runNpmScript } from "./lib/tool-lib.mjs";
+import { boxBanner, boxDone, logError, logGo, repoRoot, runNpmScript } from "./lib/tool-lib.mjs";
 import { setupGh } from "./tools/gh/setup.mjs";
 import { setupGit } from "./tools/git/setup.mjs";
 import { setupGitFlow } from "./tools/git-flow/setup.mjs";
@@ -80,6 +81,14 @@ export function runPrepare() {
 
   logGo("git-flow setup");
   setupGitFlow();
+
+  logGo("skills:link");
+  if (
+    fs.existsSync(path.join(repoRoot, ".agents", "skills")) &&
+    runNpmScript("skills:link") !== 0
+  ) {
+    logError("skills:link failed; run npm run skills:link by hand.");
+  }
 
   logGo("typedoc minimatch 11 patch");
   try {

@@ -25,6 +25,9 @@
   "sideEffects": false,
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": {
+    "agentic-kit": "dist/cli.js"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/astitvsingh/agentic-kit.git"
@@ -36,6 +39,8 @@
   },
   "files": [
     "dist/",
+    "templates/",
+    ".claude-plugin/",
     "package.json",
     "CHANGELOG.md",
     "NOTICE",
@@ -134,12 +139,16 @@
     "gf:release:backmerge": "node .devenv/tools/git-flow/release/backmerge.mjs",
     "gf:support:start": "node .devenv/tools/git-flow/support/start.mjs",
     "gf:support:publish": "node .devenv/tools/git-flow/support/publish.mjs",
-    "gf:support:finish": "node .devenv/tools/git-flow/support/finish.mjs"
+    "gf:support:finish": "node .devenv/tools/git-flow/support/finish.mjs",
+    "verify:quiet": "node .devenv/deps/check/quiet.mjs",
+    "skills:link": "node .devenv/utils/skills/link.mjs",
+    "plugin:install": "node .devenv/tools/plugin/install/run.mjs",
+    "gh:pr:list": "node .devenv/tools/gh/pr/list.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
-    "@commitlint/cli": "^21.2.3",
-    "@commitlint/config-conventional": "^21.2.3",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.5",
     "@vitest/coverage-v8": "^5.0.3",

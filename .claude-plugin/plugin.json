@@ -1,0 +1,47 @@
+{
+  "name": "agentic-kit",
+  "version": "0.1.0",
+  "description": "Dual-agent kit for Claude Code and Antigravity: 16 shared skills, 9 routed subagents, handoff/ship/audit commands and script-first guard hooks.",
+  "author": { "name": "Astitv Singh", "url": "https://github.com/astitvsingh" },
+  "homepage": "https://github.com/astitvsingh/agentic-kit",
+  "repository": "https://github.com/astitvsingh/agentic-kit",
+  "license": "Apache-2.0",
+  "keywords": ["claude-code", "antigravity", "skills", "subagents", "workflow"],
+  "commands": "./templates/.claude/commands/",
+  "agents": [
+    "./templates/.claude/agents/explorer.md",
+    "./templates/.claude/agents/log-sifter.md",
+    "./templates/.claude/agents/dep-mapper.md",
+    "./templates/.claude/agents/diff-reviewer.md",
+    "./templates/.claude/agents/test-writer.md",
+    "./templates/.claude/agents/media-pipeline.md",
+    "./templates/.claude/agents/security-auditor.md",
+    "./templates/.claude/agents/reverse-engineer.md",
+    "./templates/.claude/agents/architect.md"
+  ],
+  "skills": "./templates/.agents/skills/",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/templates/.claude/hooks/guard-bash.mjs\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/templates/.claude/hooks/check-written-file.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}
