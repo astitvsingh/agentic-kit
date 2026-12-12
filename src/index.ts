@@ -24,7 +24,12 @@
  * @packageDocumentation
  */
 export type * from "./types/index.js";
-export { GENERATED_MARKER, padTable, renderAgentsMd } from "./agents-md/render-agents-md.js";
+export {
+  gateLine,
+  GENERATED_MARKER,
+  padTable,
+  renderAgentsMd,
+} from "./agents-md/render-agents-md.js";
 export { runCli, USAGE } from "./cli/run-cli.js";
 export { copyMissing } from "./install/copy-missing.js";
 export { defaultTemplatesDir, installKit } from "./install/install-kit.js";

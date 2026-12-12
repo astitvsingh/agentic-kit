@@ -37,6 +37,7 @@ describe("public API", () => {
         "copyMissing",
         "defaultTemplatesDir",
         "detectTopology",
+        "gateLine",
         "installKit",
         "linkSkills",
         "renderAgentsMd",
