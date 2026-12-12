@@ -15,6 +15,10 @@
 
 import { describe, expect, it } from "vitest";
 import { summarizeFailure } from "../../.devenv/deps/check/quiet.mjs";
+import {
+  isReservationVersion,
+  reservationTargets,
+} from "../../.devenv/tools/npm/publish/deprecate-reservation.mjs";
 import { ciState } from "../../.devenv/tools/gh/pr/list.mjs";
 import { problems } from "../../templates/.claude/hooks/check-written-file.mjs";
 import { blockReason, segments } from "../../templates/.claude/hooks/guard-bash.mjs";
@@ -80,5 +84,20 @@ describe("gh:pr:list", () => {
     expect(ciState([{ conclusion: "SUCCESS" }, { conclusion: "SKIPPED" }])).toBe("green");
     expect(ciState([{ conclusion: "SUCCESS" }, { conclusion: "FAILURE" }])).toBe("failing");
     expect(ciState([{ status: "IN_PROGRESS" }])).toBe("pending");
+  });
+});
+
+describe("npm:deprecate:reservation", () => {
+  it("treats 0.0.0 and its prereleases as reservations", () => {
+    expect(isReservationVersion("0.0.0")).toBe(true);
+    expect(isReservationVersion("0.0.0-stage")).toBe(true);
+    expect(isReservationVersion("0.1.0")).toBe(false);
+    expect(isReservationVersion("0.0.01")).toBe(false);
+  });
+
+  it("targets only reservations that are not deprecated yet", () => {
+    const versions = ["0.0.0-stage", "0.0.0", "0.1.0"];
+    expect(reservationTargets(versions, {})).toEqual(["0.0.0-stage", "0.0.0"]);
+    expect(reservationTargets(versions, { "0.0.0": "old" })).toEqual(["0.0.0-stage"]);
   });
 });
