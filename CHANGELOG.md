@@ -1,39 +1,13 @@
 # Changelog
 
-## 1.0.3
-
-### Patch Changes
-
-- f3419e1: Add npm run gh:pr:dependabot to list, merge (into develop only) or close Dependabot pull requests
-- 68b89ea: Add an opt-in --admin flag to the gf:*:finish scripts and gh:pr:dependabot merge so a solo maintainer can merge past a required-review rule, with a merge commit only
-- f4a567d: Add npm run gf:release:backmerge to merge main back into develop after a release, with --admin and --no-merge
-- 01de541: Use the explicit engines range >=26.0.0 <27.0.0 and add npm run git:pull to fast-forward the current branch from origin
-
-## 1.0.2
-
-### Patch Changes
-
-- 746f949: Use line-v{major} dist-tags (npm rejects bare v0/v1 as SemVer ranges).
-- f572f43: Document Trusted Publishing bind/verify, Dependabot ops checklist, and ephemeral .git publish body-file hygiene.
-
-## 1.0.1
-
-### Major Changes
-
-- 9c576cf: Harden npm publish dist-tags, version floor on release/hotfix, and realign to 1.0.1 as latest (archive 0.1.1 under v0; deprecate registry 1.0.0).
-
-## 0.1.1
-
-### Patch Changes
-
-- 0f3cb17: Bump lint-staged to 17.6.1 and document Dependabot reaching main via release only.
+Changesets writes the entries for each release here.
 
 ## 0.1.0
 
 ### Minor Changes
 
-- 4e9a595: Default finish to merge commits; auto-pick issue forms on typed starts.
+- 3c17e46: First kit release: the agentic-kit CLI and library (topology detector for single-repo and multi-repo workspaces, AGENTS.md renderer, idempotent installer, skills link), the templates/ content (16 skills, 9 routed subagents, 5 read-only routines, handoff/ship/audit workflows, core rule, Claude Code settings and guard hooks, MCP template), a Claude Code plugin manifest, and the verify:quiet, skills:link, plugin:install and gh:pr:list scripts
 
-## 0.0.0
+### Patch Changes
 
-Unreleased. Name reservation publish is 0.0.0; the first feature cut is 0.1.0.
+- 467b0e3: AGENTS.md names `npm run verify:quiet` only for units that have it and falls back to `npm run check` for the rest, the skill, workflows and CLAUDE.md say the same, and `.claude-plugin/marketplace.json` lets Claude Code install the plugin straight from this repo

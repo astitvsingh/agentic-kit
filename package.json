@@ -1,7 +1,7 @@
 {
-  "name": "@itsaorg/ts-blueprint",
-  "description": "TypeScript library blueprint / GitHub template for Itsa repos",
-  "version": "1.0.3",
+  "name": "@astitvsingh/agentic-kit",
+  "description": "Dual-agent kit for Claude Code and Antigravity: shared skills, routed subagents, routines and an idempotent installer for single-repo and multi-repo workspaces",
+  "version": "0.1.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
@@ -11,28 +11,36 @@
     "url": "https://github.com/sponsors/astitvsingh"
   },
   "keywords": [
-    "typescript",
-    "library",
-    "blueprint",
-    "github",
-    "template"
+    "claude-code",
+    "antigravity",
+    "agents",
+    "skills",
+    "subagents",
+    "plugin",
+    "workspace",
+    "typescript"
   ],
   "license": "Apache-2.0",
   "type": "module",
   "sideEffects": false,
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": {
+    "agentic-kit": "dist/cli.js"
+  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/itsaorg/ts-blueprint.git"
+    "url": "git+https://github.com/astitvsingh/agentic-kit.git"
   },
-  "bugs": "https://github.com/itsaorg/ts-blueprint/issues",
-  "homepage": "https://itsaorg.github.io/ts-blueprint/",
+  "bugs": "https://github.com/astitvsingh/agentic-kit/issues",
+  "homepage": "https://astitvsingh.github.io/agentic-kit/",
   "engines": {
     "node": ">=26.0.0 <27.0.0"
   },
   "files": [
     "dist/",
+    "templates/",
+    ".claude-plugin/",
     "package.json",
     "CHANGELOG.md",
     "NOTICE",
@@ -94,13 +102,28 @@
     "git:setup": "node .devenv/tools/git/setup.mjs",
     "git:tag:version": "node .devenv/tools/git/tag-version.mjs",
     "git:pull": "node .devenv/tools/git/pull.mjs",
+    "git:switch": "node .devenv/tools/git/switch.mjs",
+    "git:sync:base": "node .devenv/tools/git/sync-base.mjs",
+    "git:upstream:set": "node .devenv/tools/git/upstream/set.mjs",
+    "git:tag:verify": "node .devenv/tools/git/verify-tag.mjs",
     "node:setup": "node .devenv/tools/node/setup.mjs",
     "npm:setup": "node .devenv/tools/npm/setup.mjs",
+    "npm:deps:add": "node .devenv/tools/npm/deps/add.mjs",
     "gf:setup": "node .devenv/tools/git-flow/setup.mjs",
     "gh:setup": "node .devenv/tools/gh/setup.mjs",
     "gh:label:sync": "node .devenv/tools/gh/label/sync.mjs",
     "gh:pr:dependabot": "node .devenv/tools/gh/pr/dependabot.mjs",
     "gh:pr:edit": "node .devenv/tools/gh/pr/edit.mjs",
+    "gh:comment:create": "node .devenv/tools/gh/comment/create.mjs",
+    "gh:issue:create": "node .devenv/tools/gh/issue/create.mjs",
+    "gh:issue:preview": "node .devenv/tools/gh/issue/preview.mjs",
+    "gh:milestone:ensure": "node .devenv/tools/gh/milestone/ensure.mjs",
+    "gh:pr:assign": "node .devenv/tools/gh/pr/assign.mjs",
+    "gh:pr:checks": "node .devenv/tools/gh/pr/checks.mjs",
+    "gh:release:status": "node .devenv/tools/gh/release/status.mjs",
+    "gh:run:logs": "node .devenv/tools/gh/run/logs.mjs",
+    "gh:run:rerun": "node .devenv/tools/gh/run/rerun.mjs",
+    "gh:run:watch": "node .devenv/tools/gh/run/watch.mjs",
     "gf:feature:start": "node .devenv/tools/git-flow/feature/start.mjs",
     "gf:feature:publish": "node .devenv/tools/git-flow/feature/publish.mjs",
     "gf:feature:finish": "node .devenv/tools/git-flow/feature/finish.mjs",
@@ -116,12 +139,16 @@
     "gf:release:backmerge": "node .devenv/tools/git-flow/release/backmerge.mjs",
     "gf:support:start": "node .devenv/tools/git-flow/support/start.mjs",
     "gf:support:publish": "node .devenv/tools/git-flow/support/publish.mjs",
-    "gf:support:finish": "node .devenv/tools/git-flow/support/finish.mjs"
+    "gf:support:finish": "node .devenv/tools/git-flow/support/finish.mjs",
+    "verify:quiet": "node .devenv/deps/check/quiet.mjs",
+    "skills:link": "node .devenv/utils/skills/link.mjs",
+    "plugin:install": "node .devenv/tools/plugin/install/run.mjs",
+    "gh:pr:list": "node .devenv/tools/gh/pr/list.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
-    "@commitlint/cli": "^21.2.3",
-    "@commitlint/config-conventional": "^21.2.3",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.5",
     "@vitest/coverage-v8": "^5.0.3",

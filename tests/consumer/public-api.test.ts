@@ -26,7 +26,25 @@ const pkg = JSON.parse(readFileSync(new URL("../../package.json", import.meta.ur
 
 describe("public API", () => {
   it("loads the package entry and keeps a single root export", () => {
-    expect(Object.keys(api)).toEqual([]);
+    expect(Object.keys(api).sort()).toEqual(
+      [
+        "DEFAULT_TOOLS",
+        "GENERATED_MARKER",
+        "PACKAGE_FOLDERS",
+        "padTable",
+        "STANDARD_SCRIPTS",
+        "USAGE",
+        "copyMissing",
+        "defaultTemplatesDir",
+        "detectTopology",
+        "gateLine",
+        "installKit",
+        "linkSkills",
+        "renderAgentsMd",
+        "runCli",
+        "skillsLinked",
+      ].sort(),
+    );
     expect(typeof pkg.name).toBe("string");
     expect(pkg.name.length).toBeGreaterThan(0);
     expect(Object.keys(pkg.exports)).toEqual(["."]);

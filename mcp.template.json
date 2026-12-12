@@ -1,0 +1,28 @@
+{
+  "$comment": "Copy to .mcp.json and set disabled to false for the servers you want. Every server starts disabled. Tokens come from your environment, never from this file.",
+  "mcpServers": {
+    "github": {
+      "disabled": true,
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_TOKEN}"
+      }
+    },
+    "filesystem": {
+      "disabled": true,
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "${PWD}"]
+    },
+    "playwright": {
+      "disabled": true,
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "blender": {
+      "disabled": true,
+      "command": "uvx",
+      "args": ["blender-mcp"]
+    }
+  }
+}

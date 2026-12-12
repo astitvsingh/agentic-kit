@@ -1,150 +1,133 @@
-# @itsaorg/ts-blueprint
+# @astitvsingh/agentic-kit
 
-[![CI](https://github.com/itsaorg/ts-blueprint/actions/workflows/ci.yml/badge.svg)](https://github.com/itsaorg/ts-blueprint/actions/workflows/ci.yml)
+[![CI](https://github.com/astitvsingh/agentic-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/astitvsingh/agentic-kit/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-26-brightgreen.svg)](https://nodejs.org/)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0A66C2.svg)](https://itsaorg.github.io/ts-blueprint/)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0A66C2.svg)](https://astitvsingh.github.io/agentic-kit/)
 
-GitHub template for Itsa TypeScript libraries. Clone from this repository, rename the package identity, then start product code under `src/`.
+This kit sets up Claude Code and Antigravity the same way, in one repository or in a whole multi-repo workspace. It installs one set of skills that both agents share, subagents with a pinned model and effort, read-only routines, guard hooks, and a topology-aware `AGENTS.md`. I built it from [`itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint), so it keeps that repo's Node 26 toolchain, Git Flow scripts and release flow, and it uses its own kit on itself.
 
 ## 🗂️ Table Of Contents
 
-- [@itsaorg/ts-blueprint](#itsaorgts-blueprint)
+- [@astitvsingh/agentic-kit](#astitvsinghagentic-kit)
   - [🗂️ Table Of Contents](#️-table-of-contents)
   - [📋 Requirements](#-requirements)
-  - [🏗️ Use this template](#️-use-this-template)
-  - [✏️ Rename checklist](#️-rename-checklist)
-  - [⚙️ Operator / GitHub settings](#️-operator--github-settings)
-  - [✅ Readiness](#-readiness)
-    - [P2 backlog (later)](#p2-backlog-later)
-  - [🗺️ Layout](#️-layout)
+  - [🚀 Install the kit into a workspace](#-install-the-kit-into-a-workspace)
+  - [🧭 Mode A and Mode B](#-mode-a-and-mode-b)
+  - [📦 What it installs](#-what-it-installs)
+  - [🧠 Model and effort routing](#-model-and-effort-routing)
+  - [🧩 Use it as a Claude Code plugin](#-use-it-as-a-claude-code-plugin)
+  - [🧪 Library API](#-library-api)
   - [⌨️ Key scripts](#️-key-scripts)
+  - [🗺️ Layout](#️-layout)
   - [🔗 Links](#-links)
 
 ## 📋 Requirements
 
 - Node.js 26 (see `.nvmrc`; CI and `engines.node` are this major only)
-- npm (ships with Node)
-- Git
-- Git Flow AVH, if you start topic branches with `git flow` or the `.devenv/tools/git-flow/*` helpers
+- npm, Git, and Git Flow AVH for the branch scripts
+- On Windows, Git Bash. The skills link is a directory junction, so it needs no admin rights.
 
-On Windows, use Git Bash. Install Node from [nodejs.org](https://nodejs.org/), nvm-windows, or fnm. Install Git Flow AVH from the [AVH wiki](https://github.com/petervanderdoes/gitflow-avh/wiki/Installation), then verify with `git flow version`. Prepare soft-skips init when AVH is missing; start/publish/finish helpers print the same install guide and exit.
+## 🚀 Install the kit into a workspace
 
-## 🏗️ Use this template
-
-1. Open [itsaorg/ts-blueprint](https://github.com/itsaorg/ts-blueprint) on GitHub.
-2. Click **Use this template** → **Create a new repository**.
-3. Choose owner, name, and visibility. Create the repository.
-4. On the template dialog, **include all branches** (not only the default). This repo’s CI and Git Flow expect a `develop` branch on the remote. If you already created the repo without it, push `develop` from this template before day-to-day work:
-
-```bash
-git fetch origin
-git checkout develop
-git push -u origin develop
-```
-
-5. Clone your new repository and install:
-
-```bash
-git clone <your-repo-HTTPS-URL>
-cd <your-repo-directory>
-npm clean-install
-```
-
-6. For machine probes, install, and the CI gate:
+Clone this repo inside the workspace you want to set up, then install into its parent:
 
 ```bash
 npm run setup
+npm run plugin:install -- --target .. --dry-run          # see what it would write
+npm run plugin:install -- --target .. --reference legacy-app
 ```
 
-`npm clean-install` runs `prepare` (Husky, commit template, gh/npm auth when possible, label sync, git-flow init with tag prefix `v`). Prefer `npm clean-install` for a clean checkout (long form of the old `npm ci` alias). Use `npm install` only when refreshing the lockfile.
+The installer is idempotent and non-destructive:
 
-## ✏️ Rename checklist
+- It copies only the `templates/` files the target does not have yet. A project's own agents, commands, hooks and settings stay exactly as they are.
+- It renders `AGENTS.md` from the topology. A later run rewrites it only while it still starts with the generated marker, so hand-edited copies are kept.
+- It links `.claude/skills` to `../.agents/skills`. When `.claude/skills` is a real folder, its skills move into `.agents/skills` first, and a name clash stops the install so nothing is overwritten.
+- It starts `.agents/HANDOFF.log`, the append-only log the two agents use to hand work to each other.
 
-Replace blueprint identity with your package before you publish or open Trusted Publishing:
+`--tool <name>` and `--reference <name>` mark repositories that are not services. A repo can also mark itself with `"agenticKit": { "role": "tool" }` in its `package.json`.
 
-| Location                            | What to change                                                                               |
-| ----------------------------------- | -------------------------------------------------------------------------------------------- |
-| `package.json`                      | `name`, `description`, `keywords`, `repository.url`, `bugs`, `homepage`, `author`, `funding` |
-| `package-lock.json`                 | Refresh via `npm install` after renaming `package.json`                                      |
-| `NOTICE`                            | Package name and one-line description                                                        |
-| `CHANGELOG.md`                      | Clear or rewrite for your first release (Changesets owns later entries)                      |
-| `.github/CITATION.cff`              | Title, authors, `repository-code`, `url`                                                     |
-| `.github/FUNDING.yml`               | Sponsors handle                                                                              |
-| `configs/typedoc.json`              | `"name"`                                                                                     |
-| `src/**` file banners and examples  | Package import name                                                                          |
-| `tests/consumer/public-api.test.ts` | Uses `package.json` `name` automatically; no edit needed after rename                        |
-| npm Trusted Publishing              | `npm run npm:trust` after the GitHub repo and `release.yml` exist                            |
-| Labels                              | `npm run gh:label:sync` when `gh` is authenticated                                           |
-| GitHub repo settings                | See [Operator / GitHub settings](#️-operator--github-settings)                                |
-| `.github/CODEOWNERS`                | Replace default owners with your org/team                                                    |
-| `.github/SUPPORT.md`                | Point issue links at your repository                                                         |
+## 🧭 Mode A and Mode B
 
-Do not change portable paths under `.devenv` or the community policy files under `.github/` unless you mean to fork the toolchain.
+| Mode                    | When                                                                              | `AGENTS.md` shows                                                                                  |
+| :---------------------- | :-------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- |
+| A, single repo          | The target is one repository                                                      | The repo's package, verified scripts and purpose                                                   |
+| B, multi-repo workspace | The target holds sibling repositories, or `services/*`, `apps/*` and `packages/*` | A Service & Contract Table with one row per service, and the tool and reference repos listed apart |
 
-## ⚙️ Operator / GitHub settings
+`agentic-kit` and `ts-blueprint` always count as tools. `npm run plugin:install -- --target .. --dry-run --json` prints what the detector found.
 
-These cannot live only in git. After creating the repo from the template:
+## 📦 What it installs
 
-- [ ] Mark the repository as a **Template repository** (Settings → General) if clones should offer “Use this template”
-- [ ] Enable **GitHub Pages** from the `/docs` folder on `main` (or your docs branch)
-- [ ] Protect `main` and `develop` (required checks: `ci` / `check`; dismiss stale reviews as you prefer)
-- [ ] Bind npm **Trusted Publisher** to this repo’s `.github/workflows/release.yml` (`npm run npm:trust` after rename)
-- [ ] Optionally enable **Discussions** so `.github/DISCUSSION_TEMPLATE/` forms appear
-- [ ] Set description, topics, and homepage URL to match the renamed package
+| Path                                         | What it is                                                                                                                                                                                                                                                                                                                                                           |
+| :------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AGENTS.md`                                  | The guide both agents read first, under 60 lines                                                                                                                                                                                                                                                                                                                     |
+| `.agents/rules/core-standards.md`            | The Antigravity always-on rule: script-first, atomic diffs, headers, the gate                                                                                                                                                                                                                                                                                        |
+| `.agents/skills/`                            | 16 skills, each under 45 lines: planning (`grill-me`, `blast-radius`, `deep-plan`, `contract-sync`), execution (`surgical-refactor`, `root-cause-debug`, `write-tests`, `verify-quiet`), ops (`pre-ship-audit`, `ts-blueprint-ship`, `safe-ops`), reverse engineering (`binary-re`, `net-protocol-re`) and media (`graphic-design`, `video-editing`, `3d-animation`) |
+| `.agents/workflows/` and `.claude/commands/` | `handoff`, `ship` and `audit`, the same text for both agents                                                                                                                                                                                                                                                                                                         |
+| `.agents/routines/`                          | 5 read-only report-and-propose routines: nightly verify and drift, dependency and CVE triage, docs and contracts, issue and PR triage, release readiness                                                                                                                                                                                                             |
+| `.agents/HANDOFF.log`                        | The cross-agent log                                                                                                                                                                                                                                                                                                                                                  |
+| `.claude/CLAUDE.md`                          | Imports `AGENTS.md` and pins the routing, under 40 lines                                                                                                                                                                                                                                                                                                             |
+| `.claude/agents/`                            | 9 subagents with pinned `model` and `effort`                                                                                                                                                                                                                                                                                                                         |
+| `.claude/settings.json`                      | `sonnet` / `medium`, 10k thinking tokens, attribution off, script-first permissions and the two hooks                                                                                                                                                                                                                                                                |
+| `.claude/hooks/`                             | `guard-bash.mjs` blocks raw and destructive commands; `check-written-file.mjs` flags missing license headers, secrets and AI attribution                                                                                                                                                                                                                             |
+| `mcp.template.json`                          | GitHub, filesystem, Playwright and Blender MCP servers, all disabled until you turn them on                                                                                                                                                                                                                                                                          |
 
-## ✅ Readiness
+## 🧠 Model and effort routing
 
-**Ready to use (P0/P1 + closed P2 gaps in-repo):** clone as a GitHub template for day-to-day library work through PR → Changesets → tag → npm Trusted Publishing. Includes publish/finish gate bypasses (policy C), `git:tag:version`, `npm:pack:smoke` in CI, FUNDING/CITATION/Discussion templates, package.json polish (`author`/`funding`/`sideEffects`, no lockfile in tarball), and Changesets-only CHANGELOG ownership.
+| Work                             | Subagents                                        | Model / effort      |
+| :------------------------------- | :----------------------------------------------- | :------------------ |
+| Default session                  | —                                                | `sonnet` / `medium` |
+| Discovery, logs, dependency maps | `explorer`, `log-sifter`, `dep-mapper`           | `haiku` / `low`     |
+| Diffs, tests, media              | `diff-reviewer`, `test-writer`, `media-pipeline` | `sonnet` / `medium` |
+| Security, reverse engineering    | `security-auditor`, `reverse-engineer`           | `opus` / `medium`   |
+| Architecture, stubborn bugs      | `architect`                                      | `opus` / `high`     |
 
-Release model: `changeset:add` on topic branches → publish opens the PR → merge → finish cleans up → on `release/*` or `hotfix/*` run `changeset:version` → publish into `main` → `npm run git:tag:version -- --push` → `release.yml` publishes → PR `main` into `develop`.
+No subagent pins `xhigh`. That level is for a person typing `/effort xhigh`.
 
-Chore/docs or empty support publish without a bump: `npm run gf:<type>:publish -- --allow-no-changeset` (or confirm on a TTY). Solo finish without an approving review: `npm run gf:<type>:finish -- --allow-unapproved` (or confirm on a TTY). Merged + issue-link gates stay hard.
+## 🧩 Use it as a Claude Code plugin
 
-### P2 backlog (later)
+`.claude-plugin/plugin.json` exposes the commands, subagents, skills and hooks from `templates/` as a Claude Code plugin, for people who want the shared baseline without copying files. The installer stays the way to get `AGENTS.md`, the Antigravity files and the handoff log.
 
-**Still open (upstream / org / optional):**
+## 🧪 Library API
 
-- [ ] Extra support links in SUPPORT (Discord/forum) if the org has them
-- [ ] Optional Changesets GitHub Action that still respects version-branch rules
-- [ ] Dependabot/Renovate tuning for the eslint/typedoc stack
-- [ ] npm provenance badge after the first real publish
-- [ ] Confirm Trusted Publisher binding after `npm:trust` on a renamed package
-- [ ] Node matrix in CI if `engines.node` ever allows more than `.nvmrc` major `26`
-- [ ] Remove `minimatch` override + TypeDoc patch when upstream supports minimatch >=11.0.1 (**retained, blocked on upstream**)
-- [ ] Consumer clone dry-run checklist (rename → setup → feature → release dry-run)
-- [ ] Org-level template defaults (topics, Pages `docs/`, default branch policy)
-- [ ] Optional monorepo notes (out of scope until needed)
+```ts
+import { detectTopology, installKit, renderAgentsMd } from "@astitvsingh/agentic-kit";
 
-**Closed in this pass:** FUNDING.yml, CITATION.cff, DISCUSSION_TEMPLATE, tag helper, pack smoke in CI, dual `changelog/generate.mjs` removed, devenv helper tests, gate bypasses, package.json polish, operator checklist, README numbering.
+const topology = detectTopology("/work/acme", { references: ["legacy-app"] });
+console.log(renderAgentsMd(topology));
+installKit({ target: "/work/acme", dryRun: true });
+```
+
+The `agentic-kit` command does the same: `agentic-kit detect --target .. --json` and `agentic-kit install --target ..`. The TypeDoc site has the full API.
+
+## ⌨️ Key scripts
+
+| Script                                     | Purpose                                                          |
+| :----------------------------------------- | :--------------------------------------------------------------- |
+| `npm run setup`                            | Install, Husky hooks, labels, Git Flow, and `skills:link`        |
+| `npm run check`                            | Typecheck, format, lint, layout, tests, build                    |
+| `npm run verify:quiet`                     | The same gate, printing only failures                            |
+| `npm run skills:link [-- --target <dir>]`  | Link `.claude/skills` to `.agents/skills` and verify it resolves |
+| `npm run plugin:install -- --target <dir>` | Install the kit into a workspace or repo                         |
+| `npm run gh:pr:list`                       | Open PRs, one line each, with CI and review state                |
+| `npm run npm:pack:smoke`                   | Dry-run pack, asserting `dist/` and `templates/` ship            |
+| `npm run docify:typedoc`                   | Regenerate the Pages site into `docs/`                           |
+
+The full script table lives in [CONTRIBUTING](.github/CONTRIBUTING.md).
 
 ## 🗺️ Layout
 
 ```text
-.devenv/            Script library (prepare, setup, lib, tools, deps, utils)
-.husky/             Git hooks (Husky)
-.github/            Issues, PRs, workflows, labels, CONTRIBUTING, FUNDING, CITATION
-configs/            ESLint, Prettier, Vitest, TypeDoc, tsconfig pieces
-docs/               TypeDoc GitHub Pages site (tracked)
-src/                Library source (`base/`, `types/`, package root)
-tests/              Consumer, unit, and devenv helper tests
+.agents/  .claude/  AGENTS.md   The kit installed on this repo (dogfooded from templates/)
+.claude-plugin/                 Claude Code plugin manifest
+.devenv/                        Script library (prepare, setup, lib, tools, deps, utils)
+templates/                      What plugin:install copies into a target
+src/                            Topology detector, AGENTS.md renderer, installer, CLI
+tests/                          Unit, consumer and devenv tests
+docs/                           TypeDoc GitHub Pages site (tracked)
 ```
 
-`docs/` is the TypeDoc GitHub Pages site. Regenerate with `npm run docify:typedoc` and commit when the public API changes.
-
-## ⌨️ Key scripts
-
-| Script                    | Purpose                                                             |
-| ------------------------- | ------------------------------------------------------------------- |
-| `npm run setup`           | Git/Node checks, `npm clean-install` (runs `prepare`), then `check` |
-| `npm run gh:label:sync`   | Sync `.github/labels.json` with `gh`                                |
-| `npm run gh:setup`        | Ensure `gh` auth, then sync labels                                  |
-| `npm run check`           | Typecheck, format, lint, layout, tests, build                       |
-| `npm run npm:pack:smoke`  | Dry-run pack asserts `dist/` is in the publish tarball              |
-| `npm run git:tag:version` | Create (and optionally `--push`) `v*` from `package.json` on `main` |
-| `npm run docify:typedoc`  | Regenerate the Pages site into `docs/`                              |
-
-The full script table and prepare/setup order live in [CONTRIBUTING](.github/CONTRIBUTING.md). Tutorials are in [HOW-TO](.github/HOW-TO.md).
+`templates/` is the source of truth. A test fails when the dogfooded copy at the repo root drifts from it.
 
 ## 🔗 Links
 

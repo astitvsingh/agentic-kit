@@ -1,20 +1,25 @@
 /** ==============================================================
- * 📐 Blueprint types
+ * 📐 Kit types
  * ---------------------------------------------------------------
- * Interfaces for the blueprint public contracts and config.
+ * The public types of the kit.
  *
  * HOW TO RUN:
- *   import type {} from "@itsaorg/ts-blueprint";
+ *   import type { Topology } from "@astitvsingh/agentic-kit";
  *
  * ---------------------------------------------------------------
- * Copyright 2025-2026 © Astitv Singh <https://github.com/astitvsingh>.
- * Author: Astitv Singh <https://github.com/astitvsingh>
+ * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
  * SPDX-License-Identifier: Apache-2.0
  * ============================================================== */
 
 /**
- * Interfaces for the blueprint public contracts and config.
+ * Public types for the topology detector and the installer.
  *
  * @module
  */
-export {};
+export type { DetectOptions } from "./detect-options.js";
+export type { InstallOptions } from "./install-options.js";
+export type { InstallResult } from "./install-result.js";
+export type { Topology } from "./topology.js";
+export type { TopologyMode } from "./topology-mode.js";
+export type { UnitRole } from "./unit-role.js";
+export type { WorkspaceUnit } from "./workspace-unit.js";
