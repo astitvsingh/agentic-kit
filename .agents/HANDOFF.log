@@ -1,0 +1,2 @@
+# .agents/HANDOFF.log: append-only. Never edit or delete earlier entries.
+# Entry: "## <ISO-8601 UTC> [CLAUDE|ANTIGRAVITY] <unit or task>", then 3-5 lines: done, state, next, blockers.

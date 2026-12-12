@@ -198,3 +198,10 @@ prompt.txt
 
 # 📌 .devenv/ is committed setup code. Do not ignore it.
 #    Also leave .vscode/, .github/, .husky/, src/, configs/, and public tracked.
+
+# ✅ HANDOFF.log: the cross-agent handoff log is tracked, not a build log
+!.agents/HANDOFF.log
+!templates/.agents/HANDOFF.log
+
+# 🔗 .claude/skills: a junction/symlink to .agents/skills made by npm run skills:link
+.claude/skills
