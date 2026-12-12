@@ -1,15 +1,15 @@
-# @itsaorg/ts-blueprint
+# @astitvsingh/agentic-kit
 
-[![CI](https://github.com/itsaorg/ts-blueprint/actions/workflows/ci.yml/badge.svg)](https://github.com/itsaorg/ts-blueprint/actions/workflows/ci.yml)
+[![CI](https://github.com/astitvsingh/agentic-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/astitvsingh/agentic-kit/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-26-brightgreen.svg)](https://nodejs.org/)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0A66C2.svg)](https://itsaorg.github.io/ts-blueprint/)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0A66C2.svg)](https://astitvsingh.github.io/agentic-kit/)
 
-GitHub template for Itsa TypeScript libraries. Clone from this repository, rename the package identity, then start product code under `src/`.
+A dual-agent kit for Claude Code and Antigravity. It ships shared skills, routed subagents, routines and an idempotent installer for single-repo and multi-repo workspaces. I built it from [`itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint), so it keeps that repo's Node 26 toolchain, Git Flow scripts and release flow.
 
 ## 🗂️ Table Of Contents
 
-- [@itsaorg/ts-blueprint](#itsaorgts-blueprint)
+- [@astitvsingh/agentic-kit](#astitvsinghagentic-kit)
   - [🗂️ Table Of Contents](#️-table-of-contents)
   - [📋 Requirements](#-requirements)
   - [🏗️ Use this template](#️-use-this-template)

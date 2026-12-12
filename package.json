@@ -1,7 +1,7 @@
 {
-  "name": "@itsaorg/ts-blueprint",
-  "description": "TypeScript library blueprint / GitHub template for Itsa repos",
-  "version": "1.0.3",
+  "name": "@astitvsingh/agentic-kit",
+  "description": "Dual-agent kit for Claude Code and Antigravity: shared skills, routed subagents, routines and an idempotent installer for single-repo and multi-repo workspaces",
+  "version": "0.0.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
@@ -11,11 +11,14 @@
     "url": "https://github.com/sponsors/astitvsingh"
   },
   "keywords": [
-    "typescript",
-    "library",
-    "blueprint",
-    "github",
-    "template"
+    "claude-code",
+    "antigravity",
+    "agents",
+    "skills",
+    "subagents",
+    "plugin",
+    "workspace",
+    "typescript"
   ],
   "license": "Apache-2.0",
   "type": "module",
@@ -24,10 +27,10 @@
   "types": "dist/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/itsaorg/ts-blueprint.git"
+    "url": "git+https://github.com/astitvsingh/agentic-kit.git"
   },
-  "bugs": "https://github.com/itsaorg/ts-blueprint/issues",
-  "homepage": "https://itsaorg.github.io/ts-blueprint/",
+  "bugs": "https://github.com/astitvsingh/agentic-kit/issues",
+  "homepage": "https://astitvsingh.github.io/agentic-kit/",
   "engines": {
     "node": ">=26.0.0 <27.0.0"
   },
