@@ -55,6 +55,8 @@ describe("startup budgets", () => {
   it("keeps CLAUDE.md, the core rule and every SKILL.md small", () => {
     expect(lines(path.join(tpl, ".claude/CLAUDE.md"))).toBeLessThan(40);
     expect(lines(path.join(tpl, ".agents/rules/core-standards.md"))).toBeLessThan(35);
+    expect(lines(path.join(tpl, ".agents/rules/gh-proxied-shell.md"))).toBeLessThan(35);
+    expect(lines(path.join(tpl, ".agents/rules/coordination.md"))).toBeLessThan(35);
     for (const skill of readdirSync(path.join(tpl, ".agents/skills"))) {
       expect(lines(path.join(tpl, ".agents/skills", skill, "SKILL.md")), skill).toBeLessThan(45);
     }
