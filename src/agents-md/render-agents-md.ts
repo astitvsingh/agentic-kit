@@ -142,6 +142,7 @@ export function renderAgentsMd(topology: Topology): string {
     "- `npm run setup` installs and wires hooks. `npm run check` is the full gate, the same as CI.",
     gateLine(services),
     "- I use only `npm run` and `./.devenv` scripts. When a command has no script, I add one first.",
+    "- In a shell with an HTTPS proxy and `SSL_CERT_FILE`, I run `npm run gh:tls:check` before `gh` scripts; `.agents/rules/gh-proxied-shell.md` says what to do when it fails.",
     "",
     "## 🗺️ Routing",
     "",
