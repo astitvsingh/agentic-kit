@@ -20,6 +20,7 @@ import {
   detectTopology,
   GENERATED_MARKER,
   installKit,
+  gateLine,
   renderAgentsMd,
   runCli,
   skillsLinked,
@@ -144,5 +145,22 @@ describe("runCli", () => {
       runCli(["detect", "--target", path.join(tempDir(), "missing")], (l) => out.push(l)),
     ).toBe(1);
     expect(out[0]).toMatch(/^agentic-kit: Not a folder/);
+  });
+});
+
+describe("gateLine", () => {
+  const unit = (name: string, scripts: string[]): WorkspaceUnit => ({
+    name,
+    path: name,
+    role: "service",
+    scripts,
+  });
+
+  it("names verify:quiet only when every unit has it", () => {
+    expect(gateLine([unit("a", ["verify:quiet"])])).toContain("runs the gate and prints only");
+    expect(gateLine([unit("a", ["check"])])).toContain("No unit has `verify:quiet` yet");
+    const mixed = gateLine([unit("a", ["verify:quiet"]), unit("b", ["check"])]);
+    expect(mixed).toContain("`b` lack it");
+    expect(mixed).not.toContain("`a`");
   });
 });

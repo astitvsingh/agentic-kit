@@ -86,6 +86,23 @@ function serviceRows(units: readonly WorkspaceUnit[]): string[] {
 }
 
 /**
+ * Says how to run the quiet gate, falling back to `check` for units
+ * that have no `verify:quiet` script yet.
+ *
+ * @param units - Service units.
+ * @returns One Markdown bullet.
+ */
+export function gateLine(units: readonly WorkspaceUnit[]): string {
+  const missing = units.filter((unit) => !unit.scripts.includes("verify:quiet"));
+  if (missing.length === 0)
+    return "- `npm run verify:quiet` runs the gate and prints only failures.";
+  if (missing.length === units.length)
+    return "- No unit has `verify:quiet` yet, so I run `npm run check` and report only the failing steps.";
+  const names = missing.map((unit) => `\`${unit.path}\``).join(", ");
+  return `- \`npm run verify:quiet\` prints only failures. ${names} lack it, so there I run \`npm run check\`.`;
+}
+
+/**
  * Renders `AGENTS.md` for a topology.
  *
  * @param topology - What `detectTopology` found.
@@ -123,7 +140,7 @@ export function renderAgentsMd(topology: Topology): string {
     "## ⚙️ Commands",
     "",
     "- `npm run setup` installs and wires hooks. `npm run check` is the full gate, the same as CI.",
-    "- `npm run verify:quiet` runs the gate and prints only failures.",
+    gateLine(services),
     "- I use only `npm run` and `./.devenv` scripts. When a command has no script, I add one first.",
     "",
     "## 🗺️ Routing",

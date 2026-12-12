@@ -20,6 +20,6 @@ I follow `AGENTS.md` and `.agents/rules/core-standards.md`. This file only adds 
 
 ## ✅ Before I Say Done
 
-1. `npm run verify:quiet` passed in this session.
+1. `npm run verify:quiet` (or `npm run check`) passed in this session.
 2. The diff is one concern and matches the request.
 3. I appended a `[CLAUDE]` entry to `.agents/HANDOFF.log`.

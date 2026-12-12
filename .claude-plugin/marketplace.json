@@ -1,0 +1,16 @@
+{
+  "name": "agentic-kit",
+  "owner": { "name": "Astitv Singh", "url": "https://github.com/astitvsingh" },
+  "metadata": {
+    "description": "The agentic-kit Claude Code plugin: shared skills, routed subagents, handoff/ship/audit commands and script-first guard hooks."
+  },
+  "plugins": [
+    {
+      "name": "agentic-kit",
+      "source": "./",
+      "description": "Dual-agent kit for Claude Code and Antigravity: 16 shared skills, 9 routed subagents, handoff/ship/audit commands and script-first guard hooks.",
+      "homepage": "https://github.com/astitvsingh/agentic-kit",
+      "license": "Apache-2.0"
+    }
+  ]
+}
