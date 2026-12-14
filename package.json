@@ -143,7 +143,9 @@
     "verify:quiet": "node .devenv/deps/check/quiet.mjs",
     "skills:link": "node .devenv/utils/skills/link.mjs",
     "plugin:install": "node .devenv/tools/plugin/install/run.mjs",
-    "gh:pr:list": "node .devenv/tools/gh/pr/list.mjs"
+    "gh:pr:list": "node .devenv/tools/gh/pr/list.mjs",
+    "agents:cli:install": "node .devenv/tools/agents/cli/install.mjs",
+    "agents:cli:check": "node .devenv/tools/agents/cli/check.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
