@@ -13,6 +13,7 @@ This kit sets up Claude Code and Antigravity the same way, in one repository or 
   - [🗂️ Table Of Contents](#️-table-of-contents)
   - [📋 Requirements](#-requirements)
   - [🚀 Install the kit into a workspace](#-install-the-kit-into-a-workspace)
+  - [🤖 Install the agent CLIs](#-install-the-agent-clis)
   - [🧭 Mode A and Mode B](#-mode-a-and-mode-b)
   - [📦 What it installs](#-what-it-installs)
   - [🧠 Model and effort routing](#-model-and-effort-routing)
@@ -46,6 +47,23 @@ The installer is idempotent and non-destructive:
 - It starts `.agents/HANDOFF.log`, the append-only log the two agents use to hand work to each other.
 
 `--tool <name>` and `--reference <name>` mark repositories that are not services. A repo can also mark itself with `"agenticKit": { "role": "tool" }` in its `package.json`.
+
+## 🤖 Install the agent CLIs
+
+The handoff watcher starts the other agent with `claude -p` or `agy -p`, so both CLIs must be on PATH. I install them with their official installers only:
+
+| CLI         | Command  | Windows (PowerShell)                                    | macOS and Linux                                                | Lands in                                   |
+| :---------- | :------- | :------------------------------------------------------ | :------------------------------------------------------------- | :----------------------------------------- |
+| Claude Code | `claude` | `irm https://claude.ai/install.ps1 \| iex`              | `curl -fsSL https://claude.ai/install.sh \| bash`              | `%USERPROFILE%\.local\bin`, `~/.local/bin` |
+| Antigravity | `agy`    | `irm https://antigravity.google/cli/install.ps1 \| iex` | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` | `%LOCALAPPDATA%\agy\bin`, `~/.local/bin`   |
+
+```bash
+npm run agents:cli:check                     # what is installed and on PATH; changes nothing
+npm run agents:cli:install                   # asks before each installer and each PATH change
+npm run agents:cli:install -- --only agy --yes
+```
+
+On Windows the script adds the folder to the user `Path` (kept as `REG_EXPAND_SZ`). On macOS and Linux it appends one marked `export PATH` line to `~/.zshrc`, `~/.bashrc` (`~/.bash_profile` on macOS) or `~/.profile`. Open a new terminal afterwards, and sign in once with `claude` and `agy` before a script calls them with `-p`. Docs: [Claude Code setup](https://code.claude.com/docs/en/setup), [Antigravity CLI](https://antigravity.google/docs/cli).
 
 ## 🧭 Mode A and Mode B
 
@@ -109,6 +127,7 @@ The `agentic-kit` command does the same: `agentic-kit detect --target .. --json`
 | `npm run verify:quiet`                     | The same gate, printing only failures                            |
 | `npm run skills:link [-- --target <dir>]`  | Link `.claude/skills` to `.agents/skills` and verify it resolves |
 | `npm run plugin:install -- --target <dir>` | Install the kit into a workspace or repo                         |
+| `npm run agents:cli:install`               | Install `claude` and `agy` and put them on PATH                  |
 | `npm run gh:pr:list`                       | Open PRs, one line each, with CI and review state                |
 | `npm run npm:pack:smoke`                   | Dry-run pack, asserting `dist/` and `templates/` ship            |
 | `npm run docify:typedoc`                   | Regenerate the Pages site into `docs/`                           |
