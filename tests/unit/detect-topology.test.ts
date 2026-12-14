@@ -82,6 +82,27 @@ describe("detectTopology", () => {
     expect(topology.units.map((u) => u.path)).toEqual(["apps/web", "packages/core"]);
   });
 
+  it("keeps a git-tracked workspace root in Mode B through its nested repositories", () => {
+    const root = tempDir();
+    writeTree(root, {
+      ".git": null,
+      "package.json": manifest("workspace"),
+      ".agents/rules": null,
+      "com-acme-api/.git": null,
+      "com-acme-api/package.json": manifest("@acme/api"),
+      "agentic-kit/.git": null,
+      "agentic-kit/package.json": manifest("@x/agentic-kit"),
+      "vendored/package.json": manifest("vendored"),
+      "sub/.git": "gitdir: ../.git/modules/sub",
+    });
+    const topology = detectTopology(root);
+    expect(topology.mode).toBe("multi-repo");
+    expect(topology.units.map((u) => `${u.role}:${u.path}`)).toEqual([
+      "service:com-acme-api",
+      "tool:agentic-kit",
+    ]);
+  });
+
   it("rejects a missing folder", () => {
     expect(() => detectTopology(path.join(tempDir(), "nope"))).toThrow(/Not a folder/);
   });

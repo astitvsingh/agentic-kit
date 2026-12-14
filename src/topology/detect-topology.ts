@@ -83,6 +83,18 @@ function isUnit(dir: string): boolean {
 }
 
 /**
+ * Whether a folder is a repository of its own: it has a `.git` folder.
+ * A submodule's `.git` file does not count.
+ *
+ * @param dir - Folder to test.
+ * @returns True when `dir/.git` is a directory.
+ */
+function isNestedRepo(dir: string): boolean {
+  const git = path.join(dir, ".git");
+  return existsSync(git) && statSync(git).isDirectory();
+}
+
+/**
  * Decides a unit's role.
  *
  * @param name - Folder name.
@@ -163,8 +175,10 @@ export function detectTopology(root: string, options: DetectOptions = {}): Topol
   const tools = new Set([...DEFAULT_TOOLS, ...(options.tools ?? [])]);
   const references = new Set(options.references ?? []);
 
-  // A root that is itself a repository only becomes Mode B through
-  // its package folders; a plain workspace folder also counts siblings.
+  // A root that is itself a repository becomes Mode B through its
+  // package folders or through nested repositories (subfolders with
+  // their own `.git` folder, which the root's history never holds);
+  // a plain workspace folder also counts every sibling unit.
   const rootIsRepo = existsSync(path.join(absolute, ".git"));
   const dirs: string[] = [];
   for (const name of subfolders(absolute)) {
@@ -175,7 +189,7 @@ export function detectTopology(root: string, options: DetectOptions = {}): Topol
           .map((child) => path.join(dir, child))
           .filter(isUnit),
       );
-    } else if (!rootIsRepo && isUnit(dir)) {
+    } else if (rootIsRepo ? isNestedRepo(dir) : isUnit(dir)) {
       dirs.push(dir);
     }
   }
