@@ -2,6 +2,17 @@
 
 Changesets writes the entries for each release here.
 
+## 0.2.0
+
+### Minor Changes
+
+- d7bdb2f: Add `agents:cli:install` and `agents:cli:check`: install Claude Code and the Antigravity CLI with their official installers and put them on the user PATH
+- 55fa20e: Bundle gh-proxied-shell and coordination rules in templates and AGENTS.md renderer
+
+### Patch Changes
+
+- 7be6e75: Align template coordination.md with 10-point dual-agent protocol
+
 ## 0.1.0
 
 ### Minor Changes
