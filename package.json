@@ -1,7 +1,7 @@
 {
   "name": "@astitvsingh/agentic-kit",
   "description": "Dual-agent kit for Claude Code and Antigravity: shared skills, routed subagents, routines and an idempotent installer for single-repo and multi-repo workspaces",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
@@ -143,7 +143,9 @@
     "verify:quiet": "node .devenv/deps/check/quiet.mjs",
     "skills:link": "node .devenv/utils/skills/link.mjs",
     "plugin:install": "node .devenv/tools/plugin/install/run.mjs",
-    "gh:pr:list": "node .devenv/tools/gh/pr/list.mjs"
+    "gh:pr:list": "node .devenv/tools/gh/pr/list.mjs",
+    "agents:cli:install": "node .devenv/tools/agents/cli/install.mjs",
+    "agents:cli:check": "node .devenv/tools/agents/cli/check.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

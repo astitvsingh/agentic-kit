@@ -118,6 +118,8 @@ describe("renderAgentsMd", () => {
     expect(text.trimEnd().split("\n").length).toBeLessThan(60);
     expect(text).toContain("`agentic-kit` (tool)");
     expect(text).toContain("Mode B");
+    expect(text).toContain("npm run gh:tls:check");
+    expect(text).toContain(".agents/rules/gh-proxied-shell.md");
   });
 });
 

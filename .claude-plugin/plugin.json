@@ -1,6 +1,6 @@
 {
   "name": "agentic-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Dual-agent kit for Claude Code and Antigravity: 16 shared skills, 9 routed subagents, handoff/ship/audit commands and script-first guard hooks.",
   "author": { "name": "Astitv Singh", "url": "https://github.com/astitvsingh" },
   "homepage": "https://github.com/astitvsingh/agentic-kit",
