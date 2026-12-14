@@ -2,6 +2,12 @@
 
 Changesets writes the entries for each release here.
 
+## 0.2.1
+
+### Patch Changes
+
+- 31e74f2: Keep a git-tracked workspace root in Mode B: subfolders with their own `.git` folder count as units, so `plugin:install` no longer renders a single-repo `AGENTS.md` there
+
 ## 0.2.0
 
 ### Minor Changes

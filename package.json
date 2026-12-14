@@ -1,7 +1,7 @@
 {
   "name": "@astitvsingh/agentic-kit",
   "description": "Dual-agent kit for Claude Code and Antigravity: shared skills, routed subagents, routines and an idempotent installer for single-repo and multi-repo workspaces",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
