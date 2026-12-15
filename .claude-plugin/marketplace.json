@@ -8,7 +8,7 @@
     {
       "name": "agentic-kit",
       "source": "./",
-      "description": "Dual-agent kit for Claude Code and Antigravity: 16 shared skills, 9 routed subagents, handoff/ship/audit commands and script-first guard hooks.",
+      "description": "Dual-agent kit for Claude Code and Antigravity: 69 shared skills in 17 departments (engineering, sales, marketing, ads, accounting, finance, bizdev, legal, tax, support, story, film), 21 routed subagents, handoff/ship/audit commands and script-first guard hooks.",
       "homepage": "https://github.com/astitvsingh/agentic-kit",
       "license": "Apache-2.0"
     }
