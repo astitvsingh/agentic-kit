@@ -33,12 +33,9 @@
  */
 
 import {
-  askYesNo,
   boxBanner,
   boxDone,
   forwardedArgs,
-  hasYesFlag,
-  isInteractive,
   logError,
   logGo,
   logInfo,
@@ -47,7 +44,7 @@ import {
   run,
 } from "../../../lib/tool-lib.mjs";
 import { selectClis } from "./check.mjs";
-import { addToUserPath, inspect, installerCommand } from "./clis.mjs";
+import { addToUserPath, confirm, inspect, installerCommand } from "./clis.mjs";
 
 /**
  * @typedef {"install" | "path" | "none"} Step
@@ -67,24 +64,6 @@ export function plan(state) {
     return ["none"];
   }
   return ["path"];
-}
-
-/**
- * Asks yes/no, or answers yes with `--yes`, or no without a TTY.
- *
- * @param {string} label - Question.
- * @returns {Promise<boolean>} Answer.
- */
-async function confirm(label) {
-  if (hasYesFlag()) {
-    logInfo(`${label} → yes (--yes)`);
-    return true;
-  }
-  if (!isInteractive()) {
-    logSkip(`${label} → no (no terminal; pass --yes)`);
-    return false;
-  }
-  return askYesNo(label, true);
 }
 
 const isMain = process.argv[1]?.replace(/\\/g, "/").endsWith("agents/cli/install.mjs");
@@ -130,9 +109,7 @@ if (isMain) {
     logOk(`${cli.id}: ${state.version ?? "installed"}`);
   }
   logInfo("Open a new terminal (or restart your editor) so it picks up the new PATH.");
-  logInfo(
-    "Sign in once interactively (`claude`, `agy`) before scripts call `claude -p` or `agy -p`.",
-  );
+  logInfo("Next: npm run agents:cli:auth:login (or run agents:cli:setup to do both).");
   if (failed) {
     process.exitCode = 1;
   }
