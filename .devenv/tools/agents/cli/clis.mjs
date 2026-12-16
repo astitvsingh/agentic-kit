@@ -29,11 +29,18 @@
  * for (const cli of CLIS) console.log(inspect(cli));
  */
 
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { run } from "../../../lib/tool-lib.mjs";
+import {
+  askYesNo,
+  hasYesFlag,
+  isInteractive,
+  logInfo,
+  logSkip,
+  run,
+} from "../../../lib/tool-lib.mjs";
 
 /**
  * @typedef {object} AgentCli
@@ -347,4 +354,98 @@ function powershell(script, extraEnv = {}) {
       stdio: ["ignore", "pipe", "pipe"],
     }) ?? "",
   ).trim();
+}
+
+/**
+ * Official command that reports the sign-in state.
+ *
+ * @param {AgentCli["id"]} id - CLI id.
+ * @returns {string[]} Arguments after the binary.
+ */
+export function statusArgs(id) {
+  return id === "claude" ? ["auth", "status"] : ["login", "--status"];
+}
+
+/**
+ * Official sign-in command, with the flags this CLI accepts.
+ *
+ * @param {AgentCli["id"]} id - CLI id.
+ * @param {string[]} [args] - Forwarded argv (`--no-browser` goes to `agy login`).
+ * @returns {string[]} Arguments after the binary.
+ */
+export function loginArgs(id, args = []) {
+  if (id === "claude") {
+    return ["auth", "login"];
+  }
+  return args.includes("--no-browser") ? ["login", "--no-browser"] : ["login"];
+}
+
+/**
+ * Reads the sign-in state from a status command's exit code and output.
+ * `claude auth status` prints JSON with `loggedIn`; `agy login --status`
+ * exits 0 when signed in.
+ *
+ * @param {AgentCli["id"]} id - CLI id.
+ * @param {number | null} status - Exit code.
+ * @param {string} stdout - Captured output.
+ * @returns {boolean} True when signed in.
+ */
+export function parseSignedIn(id, status, stdout) {
+  if (status !== 0) {
+    return false;
+  }
+  if (id !== "claude") {
+    return true;
+  }
+  try {
+    return JSON.parse(stdout).loggedIn === true;
+  } catch {
+    return /"loggedIn"\s*:\s*true/.test(stdout);
+  }
+}
+
+/**
+ * Whether a CLI is signed in, by its official status command.
+ *
+ * @param {AgentCli["id"]} id - CLI id.
+ * @param {string} binary - Command or absolute path.
+ * @returns {boolean} True when signed in.
+ */
+export function isSignedIn(id, binary) {
+  const result = spawnSync(binary, statusArgs(id), {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+    timeout: 30_000,
+  });
+  return parseSignedIn(id, result.status, String(result.stdout ?? ""));
+}
+
+/**
+ * Runs a CLI's official sign-in in this terminal.
+ *
+ * @param {AgentCli["id"]} id - CLI id.
+ * @param {string} binary - Command or absolute path.
+ * @param {string[]} [args] - Forwarded argv.
+ * @returns {boolean} True when the login command exited 0.
+ */
+export function runLogin(id, binary, args = []) {
+  return spawnSync(binary, loginArgs(id, args), { stdio: "inherit" }).status === 0;
+}
+
+/**
+ * Asks yes/no, or answers yes with `--yes`, or no without a TTY.
+ *
+ * @param {string} label - Question.
+ * @returns {Promise<boolean>} Answer.
+ */
+export async function confirm(label) {
+  if (hasYesFlag()) {
+    logInfo(`${label} → yes (--yes)`);
+    return true;
+  }
+  if (!isInteractive()) {
+    logSkip(`${label} → no (no terminal; pass --yes)`);
+    return false;
+  }
+  return askYesNo(label, true);
 }

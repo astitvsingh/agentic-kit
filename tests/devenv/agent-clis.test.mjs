@@ -21,10 +21,13 @@ import {
   binaryName,
   installDir,
   installerCommand,
+  loginArgs,
+  parseSignedIn,
   pathHas,
   pathWith,
   profileFile,
   profileLines,
+  statusArgs,
 } from "../../.devenv/tools/agents/cli/clis.mjs";
 import { selectClis } from "../../.devenv/tools/agents/cli/check.mjs";
 import { plan } from "../../.devenv/tools/agents/cli/install.mjs";
@@ -111,5 +114,23 @@ describe("plan and --only", () => {
     expect(selectClis([]).map((c) => c.id)).toEqual(["claude", "agy"]);
     expect(selectClis(["--only", "agy"]).map((c) => c.id)).toEqual(["agy"]);
     expect(() => selectClis(["--only", "gemini"])).toThrow(/claude or agy/);
+  });
+});
+
+describe("sign-in", () => {
+  it("uses the official status and login commands", () => {
+    expect(statusArgs("claude")).toEqual(["auth", "status"]);
+    expect(statusArgs("agy")).toEqual(["login", "--status"]);
+    expect(loginArgs("claude", ["--no-browser"])).toEqual(["auth", "login"]);
+    expect(loginArgs("agy")).toEqual(["login"]);
+    expect(loginArgs("agy", ["--no-browser"])).toEqual(["login", "--no-browser"]);
+  });
+
+  it("reads the signed-in state from exit code and JSON", () => {
+    expect(parseSignedIn("claude", 0, '{"loggedIn": true}')).toBe(true);
+    expect(parseSignedIn("claude", 0, '{"loggedIn": false}')).toBe(false);
+    expect(parseSignedIn("claude", 1, '{"loggedIn": true}')).toBe(false);
+    expect(parseSignedIn("agy", 0, "")).toBe(true);
+    expect(parseSignedIn("agy", 1, "")).toBe(false);
   });
 });

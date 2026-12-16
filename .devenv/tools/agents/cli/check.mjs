@@ -34,7 +34,7 @@ import {
   logInfo,
   logOk,
 } from "../../../lib/tool-lib.mjs";
-import { CLIS, inspect } from "./clis.mjs";
+import { CLIS, inspect, isSignedIn } from "./clis.mjs";
 
 /**
  * Picks the CLIs named by `--only claude|agy` (all when absent).
@@ -75,6 +75,12 @@ if (isMain) {
       logOk("new terminals will find it");
     } else {
       logError(`not on the user PATH. Run: npm run agents:cli:install -- --only ${state.cli.id}`);
+      ready = false;
+    }
+    if (isSignedIn(state.cli.id, state.onPath ?? state.binary)) {
+      logOk("signed in");
+    } else {
+      logError(`not signed in. Run: npm run agents:cli:auth:login -- --only ${state.cli.id}`);
       ready = false;
     }
   }

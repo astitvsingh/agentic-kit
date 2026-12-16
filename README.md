@@ -58,7 +58,9 @@ The handoff watcher starts the other agent with `claude -p` or `agy -p`, so both
 | Antigravity | `agy`    | `irm https://antigravity.google/cli/install.ps1 \| iex` | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` | `%LOCALAPPDATA%\agy\bin`, `~/.local/bin`   |
 
 ```bash
-npm run agents:cli:check                     # what is installed and on PATH; changes nothing
+npm run agents:cli:setup                     # new machine: install, PATH, then sign in (asks first)
+npm run agents:cli:check                     # installed, on PATH and signed in; changes nothing
+npm run agents:cli:auth:login                # official sign-in for each signed-out CLI
 npm run agents:cli:install                   # asks before each installer and each PATH change
 npm run agents:cli:install -- --only agy --yes
 ```
@@ -127,7 +129,9 @@ The `agentic-kit` command does the same: `agentic-kit detect --target .. --json`
 | `npm run verify:quiet`                     | The same gate, printing only failures                            |
 | `npm run skills:link [-- --target <dir>]`  | Link `.claude/skills` to `.agents/skills` and verify it resolves |
 | `npm run plugin:install -- --target <dir>` | Install the kit into a workspace or repo                         |
+| `npm run agents:cli:setup`                 | Install `claude` and `agy`, put them on PATH, then sign in       |
 | `npm run agents:cli:install`               | Install `claude` and `agy` and put them on PATH                  |
+| `npm run agents:cli:auth:login`            | Sign in to each CLI that is signed out (official login)          |
 | `npm run gh:pr:list`                       | Open PRs, one line each, with CI and review state                |
 | `npm run npm:pack:smoke`                   | Dry-run pack, asserting `dist/` and `templates/` ship            |
 | `npm run docify:typedoc`                   | Regenerate the Pages site into `docs/`                           |
