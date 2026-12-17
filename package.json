@@ -1,7 +1,7 @@
 {
   "name": "@astitvsingh/agentic-kit",
   "description": "Dual-agent kit for Claude Code and Antigravity: shared skills, routed subagents, routines and an idempotent installer for single-repo and multi-repo workspaces",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
@@ -40,6 +40,8 @@
   "files": [
     "dist/",
     "templates/",
+    ".devenv/tools/agents/cli/",
+    ".devenv/lib/tool-lib.mjs",
     ".claude-plugin/",
     "package.json",
     "CHANGELOG.md",
@@ -100,6 +102,7 @@
     "prepublishOnly": "npm run tsc:build",
     "setup": "node .devenv/setup.mjs",
     "git:setup": "node .devenv/tools/git/setup.mjs",
+    "git:commit": "node .devenv/tools/git/commit.mjs",
     "git:tag:version": "node .devenv/tools/git/tag-version.mjs",
     "git:pull": "node .devenv/tools/git/pull.mjs",
     "git:switch": "node .devenv/tools/git/switch.mjs",
@@ -145,7 +148,9 @@
     "plugin:install": "node .devenv/tools/plugin/install/run.mjs",
     "gh:pr:list": "node .devenv/tools/gh/pr/list.mjs",
     "agents:cli:install": "node .devenv/tools/agents/cli/install.mjs",
-    "agents:cli:check": "node .devenv/tools/agents/cli/check.mjs"
+    "agents:cli:check": "node .devenv/tools/agents/cli/check.mjs",
+    "agents:cli:auth:login": "node .devenv/tools/agents/cli/auth/login.mjs",
+    "agents:cli:setup": "node .devenv/tools/agents/cli/setup.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

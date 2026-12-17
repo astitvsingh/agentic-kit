@@ -1,7 +1,8 @@
 /** ==============================================================
  * 🖥️ CLI runner
  * ---------------------------------------------------------------
- * Parses `agentic-kit` arguments and runs `install` or `detect`.
+ * Parses `agentic-kit` arguments and runs `install`, `detect` or
+ * `agents-cli`.
  * It writes through the `print` callback and returns the exit
  * code, so tests run it without a child process.
  *
@@ -15,13 +16,15 @@
  * ============================================================== */
 
 import { installKit } from "../install/install-kit.js";
+import { runAgentsCli } from "./agents-cli.js";
 import { detectTopology } from "../topology/detect-topology.js";
 
 /** Help text. */
 export const USAGE = [
-  "Usage: agentic-kit <install|detect> [--target <dir>] [--tool <name>]... [--reference <name>]... [--dry-run] [--json]",
+  "Usage: agentic-kit <install|detect|agents-cli> [--target <dir>] [--tool <name>]... [--reference <name>]... [--dry-run] [--json]",
   "  install   copy the kit, render AGENTS.md, link .claude/skills, start .agents/HANDOFF.log",
   "  detect    print the workspace topology (Mode A or Mode B) and its units",
+  "  agents-cli <install|check|auth-login|setup> [flags]  install, check or sign in to the Claude Code and Antigravity CLIs",
 ].join("\n");
 
 /**
@@ -60,6 +63,7 @@ export function runCli(args: readonly string[], print: (line: string) => void): 
     print(USAGE);
     return command === undefined ? 1 : 0;
   }
+  if (command === "agents-cli") return runAgentsCli(args.slice(1), print);
   const target = many(args, "--target").at(-1) ?? process.cwd();
   const detect = { tools: many(args, "--tool"), references: many(args, "--reference") };
   try {
