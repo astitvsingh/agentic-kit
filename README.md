@@ -65,6 +65,15 @@ npm run agents:cli:install                   # asks before each installer and ea
 npm run agents:cli:install -- --only agy --yes
 ```
 
+A project that uses the kit from npm, with no clone of this repository, runs the same scripts through the package's `agents-cli` command. Flags after the action pass through unchanged:
+
+```bash
+npm exec --yes --package=@astitvsingh/agentic-kit -- agentic-kit agents-cli setup
+npm exec --yes --package=@astitvsingh/agentic-kit -- agentic-kit agents-cli check
+npm exec --yes --package=@astitvsingh/agentic-kit -- agentic-kit agents-cli auth-login
+npm exec --yes --package=@astitvsingh/agentic-kit -- agentic-kit agents-cli install --only agy --yes
+```
+
 On Windows the script adds the folder to the user `Path` (kept as `REG_EXPAND_SZ`). On macOS and Linux it appends one marked `export PATH` line to `~/.zshrc`, `~/.bashrc` (`~/.bash_profile` on macOS) or `~/.profile`. Open a new terminal afterwards, and sign in once with `claude` and `agy` before a script calls them with `-p`. Docs: [Claude Code setup](https://code.claude.com/docs/en/setup), [Antigravity CLI](https://antigravity.google/docs/cli).
 
 ## 🧭 Mode A and Mode B
