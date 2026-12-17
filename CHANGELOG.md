@@ -2,6 +2,13 @@
 
 Changesets writes the entries for each release here.
 
+## 0.3.0
+
+### Minor Changes
+
+- 56ae2e7: ✨ I added `agentic-kit agents-cli <install|check|auth-login|setup>`, which runs the agent-CLI scripts bundled in the package, so a project that uses the kit from npm no longer needs a clone of this repository to install, check or sign in to the Claude Code and Antigravity CLIs.
+- fc34f1b: Add `npm run agents:cli:setup` (install, PATH, then sign in) and `npm run agents:cli:auth:login` (official sign-in for each signed-out CLI); `agents:cli:check` now reports the sign-in state
+
 ## 0.2.1
 
 ### Patch Changes
